@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmos Academy Grand Prix | Portal Oficial</title>
+  <meta name="description" content="Videojuego de carreras arcade 3D estilo karting, jugable en el navegador. Universidad Privada del Valle, La Paz, Bolivia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <nav aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">COSMOS <span>GP</span></a>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#jugar">Jugar</a>
+        <a href="#trailer">Tráiler</a>
+        <a href="#juego-info">El juego</a>
+        <a href="#personajes">Personajes</a>
+        <a href="#gdd">GDD</a>
+        <a href="#equipo">Equipo</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio">
+    <div class="badge-top">UNIVALLE · LA PAZ, BOLIVIA · UNITY WEBGL</div>
+    <h1>Cosmos Academy <span>Grand Prix</span></h1>
+    <p class="lema">“Los mejores pilotos, las mejores universidades”</p>
+    <p class="creadores">
+      Desarrollado por <strong>DORIAN LEONARDO QUINTANILLA CRUZ</strong> &amp; <strong>PATRICIA BELEN QUIÑAJO CALLISAYA</strong>
+    </p>
+
+    <div class="hero-frame">
+      <img class="hero" src="assets/portada.jpg" alt="Pancracio, El Cóndor y La Vicuña, los tres pilotos del Grand Prix">
+    </div>
+
+    <div class="btns">
+      <a class="btn" href="#jugar">▶ Jugar ahora</a>
+      <a class="btn alt" href="#trailer">🎬 Ver tráiler</a>
+      <a class="btn ghost" href="assets/GDD_Cosmos_Academy_Grand_Prix.pdf" download>⬇ Descargar GDD</a>
+    </div>
+  </header>
+
+  <section id="jugar" class="juego">
+    <div class="section-head">
+      <div>
+        <span class="kicker">MÓDULO INTERACTIVO · WEBGL</span>
+        <h2>Videojuego jugable</h2>
+        <p class="sub">Versión WebGL para navegadores de escritorio. Sin descargas ni instalaciones.</p>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="btn btn-sm ghost" id="btn-fullscreen">⛶ Pantalla completa</button>
+      </div>
+    </div>
+
+    <div class="console-shell" id="marco-juego">
+      <div class="console-bar">
+        <div class="console-meta">
+          <span class="dot-live"></span>
+          <span>COSMOS_ACADEMY_GP // WEBGL</span>
+        </div>
+        <div class="console-spec">16:9 · TECLADO / GAMEPAD</div>
+      </div>
+
+      <div class="marco">
+        <div class="game-overlay" id="game-overlay">
+          <div class="overlay-content">
+            <span class="kicker">CIRCUITO COSMOS CAMPUS</span>
+            <h3>Iniciar sesión de carrera</h3>
+            <p>Activa el motor WebGL y enfoca los controles de teclado en el navegador.</p>
+            <button type="button" class="btn" id="btn-start-game">▶ Jugar en el navegador</button>
+          </div>
+        </div>
+
+        <iframe
+          id="frame-juego"
+          src="juego/index.html"
+          title="Cosmos Academy Grand Prix, versión jugable"
+          allowfullscreen
+          allow="fullscreen; autoplay; gamepad"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <div class="card">
+        <span class="card-label">PROPULSIÓN</span>
+        <h3>Acelerar y frenar</h3>
+        <p><kbd>W</kbd> / <kbd>↑</kbd> Acelerar<br><kbd>S</kbd> / <kbd>↓</kbd> Frenar</p>
+      </div>
+      <div class="card">
+        <span class="card-label">DIRECCIÓN</span>
+        <h3>Control de nave-kart</h3>
+        <p><kbd>A</kbd> / <kbd>←</kbd> Izquierda<br><kbd>D</kbd> / <kbd>→</kbd> Derecha</p>
+      </div>
+      <div class="card">
+        <span class="card-label">IMPULSO</span>
+        <h3>Turbo</h3>
+        <p>Atraviesa las cajas de sorpresas y zonas estratégicas de la pista para activar turbos temporales.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">OBJETIVO</span>
+        <h3>Victoria en pista</h3>
+        <p>Completa 3 vueltas sin salirte de los límites y cruza la meta en 1ª posición.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="trailer">
+    <span class="kicker">PRESENTACIÓN AUDIOVISUAL</span>
+    <h2>Tráiler oficial</h2>
+    <p class="sub">Reproductor integrado, sin necesidad de descargar el video.</p>
+    <div class="console-shell">
+      <div class="marco trailer">
+        <video controls preload="metadata" playsinline>
+          <source src="assets/trailer.mp4" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="juego-info">
+    <span class="kicker">FICHA TÉCNICA Y ESCENARIO</span>
+    <h2>El juego</h2>
+    <p class="sub">Se convoca al primer Gran Premio de la Universidad Cósmica de Bolivia. Estudiantes de las principales universidades de La Paz, transformados en animales mutantes, compiten en naves-karts hechas de chatarra espacial y tecnología de feria. El campus flota en el espacio, con el Illimani cósmico y teleféricos espaciales.</p>
+
+    <div class="grid">
+      <div class="card"><h3>Género</h3><p>Carreras arcade 3D estilo karting</p></div>
+      <div class="card"><h3>Plataforma</h3><p>Navegadores de escritorio (WebGL)</p></div>
+      <div class="card"><h3>Motor</h3><p>Unity · programación en C#</p></div>
+      <div class="card"><h3>Público</h3><p>Todo público, casual y juvenil</p></div>
+      <div class="card"><h3>Rivales con IA</h3><p>Karts autónomos con NavMesh y Waypoints.</p></div>
+      <div class="card"><h3>Escenario</h3><p>Cosmos Campus: circuito flotante con cables de teleférico de neón.</p></div>
+    </div>
+
+    <div class="gal">
+      <figure><img src="assets/cuenta.jpg" alt="Cuenta regresiva" loading="lazy"><figcaption>Cuenta regresiva de inicio</figcaption></figure>
+      <figure><img src="assets/turbo.jpg" alt="Turbo activado" loading="lazy"><figcaption>Turbo activado durante la carrera</figcaption></figure>
+      <figure><img src="assets/hud.jpg" alt="HUD" loading="lazy"><figcaption>HUD: tiempo, posición, vueltas y turbo</figcaption></figure>
+      <figure><img src="assets/victoria.jpg" alt="Victoria" loading="lazy"><figcaption>Pantalla de victoria</figcaption></figure>
+      <figure><img src="assets/derrota.jpg" alt="Derrota" loading="lazy"><figcaption>Pantalla de derrota</figcaption></figure>
+      <figure><img src="assets/menu2.jpg" alt="Menú principal" loading="lazy"><figcaption>Menú principal</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="personajes">
+    <span class="kicker">CORREDORES DEL GRAN PREMIO</span>
+    <h2>Personajes</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="uni-tag univalle">UNIVALLE</span>
+        <h3>Pancracio</h3>
+        <p>El Mapache Mecánico, modelado por el equipo en Blender. Traje de piloto espacial y kart de chatarra reciclada.</p>
+      </div>
+      <div class="card">
+        <span class="uni-tag umsa">UMSA</span>
+        <h3>El Cóndor</h3>
+        <p>Kart azul y amarillo de la Universidad Mayor de San Andrés.</p>
+      </div>
+      <div class="card">
+        <span class="uni-tag ucb">UCB</span>
+        <h3>La Vicuña</h3>
+        <p>Kart azul y blanco de la Universidad Católica Boliviana.</p>
+      </div>
+    </div>
+
+    <div class="gal gal-2">
+      <figure><img src="assets/blender.jpg" alt="Modelado en Blender" loading="lazy"><figcaption>Modelado de Pancracio y su kart en Blender</figcaption></figure>
+      <figure><img src="assets/carrera.jpg" alt="Partida" loading="lazy"><figcaption>Partida en curso</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="gdd">
+    <div class="dl">
+      <span class="kicker">DOCUMENTACIÓN DEL PROYECTO</span>
+      <h2>GDD final</h2>
+      <p>Descarga el Game Design Document actualizado en formato PDF.</p>
+      <a class="btn" href="assets/GDD_Cosmos_Academy_Grand_Prix.pdf" download>⬇ Descargar GDD (PDF)</a>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <span class="kicker">REALIZACIÓN</span>
+    <h2>Equipo</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="role-tag">PROGRAMACIÓN &amp; NIVELES</span>
+        <h3>Dorian Leonardo Quintanilla Cruz</h3>
+        <p>Programación, lógica (Game Controller, IA, movimiento) y diseño de niveles.</p>
+      </div>
+      <div class="card">
+        <span class="role-tag">3D, INTERFAZ &amp; WEBGL</span>
+        <h3>Patricia Belen Quiñajo Callisaya</h3>
+        <p>Diseño 3D y modelado, interfaz, audio y compilación WebGL.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Universidad Privada del Valle · La Paz, Bolivia</strong><br>
+    Cosmos Academy Grand Prix · Game Design Document
+  </footer>
+
+  <!-- Visor ampliado para capturas de pantalla -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script>
+    (function () {
+      // Iniciar juego y enfocar iframe
+      const btnStart = document.getElementById("btn-start-game");
+      const overlay = document.getElementById("game-overlay");
+      const frame = document.getElementById("frame-juego");
+      if (btnStart && overlay && frame) {
+        btnStart.addEventListener("click", () => {
+          overlay.classList.add("hidden");
+          frame.focus();
+        });
+      }
+
+      // Pantalla completa
+      const btnFs = document.getElementById("btn-fullscreen");
+      const marcoJuego = document.getElementById("marco-juego");
+      if (btnFs && marcoJuego) {
+        btnFs.addEventListener("click", async () => {
+          try {
+            if (!document.fullscreenElement) {
+              await marcoJuego.requestFullscreen();
+            } else {
+              await document.exitFullscreen();
+            }
+          } catch (e) {
+            console.warn("No se pudo activar pantalla completa:", e);
+          }
+        });
+      }
+
+      // Resaltar sección activa en el menú
+      const sections = document.querySelectorAll("header[id], section[id]");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      // Lightbox de galería
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCaption = document.getElementById("lightbox-caption");
+      const lbClose = document.getElementById("lightbox-close");
+
+      document.querySelectorAll(".gal figure").forEach((fig) => {
+        fig.addEventListener("click", () => {
+          const img = fig.querySelector("img");
+          const cap = fig.querySelector("figcaption");
+          if (!img || !lightbox) return;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCaption.textContent = cap ? cap.textContent : img.alt;
+          lightbox.classList.add("open");
+        });
+      });
+
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove("open");
+      }
+
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      // Campo estelar, estrellas fugaces y objetos espaciales flotando
+      const canvas = document.getElementById("cosmos-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const palette = ["#ffffff", "#d8f3ff", "#ffd666", "#66dcff", "#c7abff"];
+      const stars = Array.from({ length: reduceMotion ? 60 : 165 }, () => ({
+        x: (Math.random() - 0.5) * w * 2,
+        y: (Math.random() - 0.5) * h * 2,
+        z: Math.random() * w,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        size: Math.random() * 1.45 + 0.5
+      }));
+
+      const spaceObjects = Array.from({ length: reduceMotion ? 4 : 11 }, (_, idx) => {
+        const type = idx % 3 === 0 ? "asteroid" : idx % 3 === 1 ? "ring" : "orb";
+        const vertices = Array.from({ length: 7 }, (_, v) => {
+          const angle = (v / 7) * Math.PI * 2;
+          const rFactor = 0.72 + Math.random() * 0.36;
+          return { x: Math.cos(angle) * rFactor, y: Math.sin(angle) * rFactor };
+        });
+
+        return {
+          type,
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.55 + (idx % 2 === 0 ? 0.22 : -0.22),
+          vy: (Math.random() - 0.5) * 0.35 - 0.12,
+          radius: type === "asteroid" ? 10 + Math.random() * 16 : type === "ring" ? 14 + Math.random() * 12 : 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.018,
+          alpha: 0.25 + Math.random() * 0.35,
+          vertices
+        };
+      });
+
+      const meteors = [];
+      function spawnMeteor() {
+        meteors.push({
+          x: Math.random() * w * 0.75 + w * 0.1,
+          y: Math.random() * h * 0.35,
+          vx: 9 + Math.random() * 4.5,
+          vy: 4.2 + Math.random() * 2.5,
+          len: 80 + Math.random() * 50,
+          alpha: 0.9
+        });
+      }
+
+      function drawSpaceObject(obj) {
+        ctx.save();
+        ctx.translate(obj.x, obj.y);
+        ctx.rotate(obj.rot);
+        ctx.globalAlpha = obj.alpha;
+
+        if (obj.type === "asteroid") {
+          ctx.beginPath();
+          obj.vertices.forEach((pt, i) => {
+            const px = pt.x * obj.radius;
+            const py = pt.y * obj.radius;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+          ctx.fillStyle = "#221a4a";
+          ctx.fill();
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = "rgba(157, 92, 255, 0.55)";
+          ctx.stroke();
+        } else if (obj.type === "ring") {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, obj.radius * 1.35, obj.radius * 0.45, 0.35, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(53, 208, 255, 0.45)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, obj.radius * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 194, 26, 0.35)";
+          ctx.fill();
+        } else {
+          const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, obj.radius * 2.2);
+          glow.addColorStop(0, "rgba(255, 194, 26, 0.85)");
+          glow.addColorStop(0.5, "rgba(53, 208, 255, 0.35)");
+          glow.addColorStop(1, "rgba(53, 208, 255, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, obj.radius * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function renderCosmos() {
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2;
+
+        for (const obj of spaceObjects) {
+          if (!reduceMotion) {
+            obj.x += obj.vx;
+            obj.y += obj.vy;
+            obj.rot += obj.vRot;
+
+            const margin = 60;
+            if (obj.x < -margin) obj.x = w + margin;
+            if (obj.x > w + margin) obj.x = -margin;
+            if (obj.y < -margin) obj.y = h + margin;
+            if (obj.y > h + margin) obj.y = -margin;
+          }
+          drawSpaceObject(obj);
+        }
+
+        for (const s of stars) {
+          if (!reduceMotion) {
+            s.z -= 1.05;
+            if (s.z <= 1) {
+              s.z = w;
+              s.x = (Math.random() - 0.5) * w * 2;
+              s.y = (Math.random() - 0.5) * h * 2;
+            }
+          }
+
+          const k = 300 / s.z;
+          const px = s.x * k + cx;
+          const py = s.y * k + cy;
+
+          if (px >= 0 && px <= w && py >= 0 && py <= h) {
+            const depth = 1 - s.z / w;
+            ctx.beginPath();
+            ctx.fillStyle = s.color;
+            ctx.globalAlpha = Math.min(0.95, depth * 0.95);
+            ctx.arc(px, py, Math.max(0.45, depth * 2.2 * s.size), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (!reduceMotion && Math.random() < 0.01 && meteors.length < 2) {
+          spawnMeteor();
+        }
+
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * 0.46);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(0.5, `rgba(102, 220, 255, ${m.alpha * 0.65})`);
+          grad.addColorStop(1, "rgba(102, 220, 255, 0)");
+
+          ctx.beginPath();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.len, m.y - m.len * 0.46);
+          ctx.stroke();
+
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.015;
+
+          if (m.alpha <= 0 || m.x > w + 120 || m.y > h + 120) {
+            meteors.splice(i, 1);
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        if (!reduceMotion) requestAnimationFrame(renderCosmos);
+      }
+
+      renderCosmos();
+    })();
+  </script>
+</body>
+</html>
