@@ -631,3 +631,11 @@ footer strong {
     min-height: 260px;
   }
 }
+.char-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
